@@ -360,7 +360,7 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
 .dial{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .dial .dimbg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:-1}.dial.open .dimbg{display:block}
 .dis{display:none;flex-direction:column;align-items:flex-end;gap:10px}.dial.open .dis{display:flex}
-.di{display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;color:var(--text);font:inherit}
+.di{display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;color:var(--text);font:inherit;text-decoration:none}
 .di em{font-style:normal;font-size:12.5px;font-weight:700;background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:10px}
 .di i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:21px;background:rgba(10,11,14,.95);border:1.5px solid var(--c);box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .dmain{width:56px;height:56px;border-radius:50%;border:none;background:var(--acc);color:#111;font-size:30px;font-weight:800;line-height:1;box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 0 4px var(--accdim);transition:transform .2s}.dial.open .dmain{transform:rotate(45deg)}
@@ -649,7 +649,7 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
 </div></div>
 
 <button class="fab" id="fabCheck" aria-label="エントリー前チェック"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button>
-<div class="dial" id="dial"><div class="dimbg" id="dialBg"></div><div class="dis"><button class="di" id="fabMed"><em>瞑想</em><i style="--c:#b48cf2">🧘</i></button><button class="di" id="fabCool"><em>クールダウン</em><i style="--c:#5aa9ff">🧊</i></button></div><button class="dmain" id="dialBtn" aria-label="メニュー">＋</button></div>
+<div class="dial" id="dial"><div class="dimbg" id="dialBg"></div><div class="dis"><a class="di" id="fabBook" href="https://20qolufiofleity14-lab.github.io/trade-mind-book/"><em>教本</em><i style="--c:#d6a54a">📖</i></a><button class="di" id="fabMed"><em>瞑想</em><i style="--c:#b48cf2">🧘</i></button><button class="di" id="fabCool"><em>クールダウン</em><i style="--c:#5aa9ff">🧊</i></button></div><button class="dmain" id="dialBtn" aria-label="メニュー">＋</button></div>
 <div class="modal ckmodal" id="newsModal"><div class="paper" id="paper"></div></div>
 <div class="modal ckmodal" id="cdModal"><div class="cksheet cdsheet" id="cdSheet"></div></div>
 <div class="modal ckmodal" id="ckModal"><div class="cksheet" id="ckSheet"></div></div>
