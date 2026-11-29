@@ -380,6 +380,13 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
 .fab.r.m{bottom:calc(env(safe-area-inset-bottom) + 154px);border-color:#b48cf2;color:#b48cf2;box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 14px rgba(180,140,242,.35)}
 .mdsheet{border-color:#b48cf2}.mdsheet .cd-k{color:#b48cf2}.mdsheet .cd-ring{border-color:#b48cf2;background:radial-gradient(circle,rgba(180,140,242,.35),rgba(180,140,242,.05) 70%)}.mdsheet .cd-t{color:#b48cf2}.mdsheet .cd-btn{background:#b48cf2}.md-min{display:flex;gap:8px;justify-content:center;margin:16px 0}.md-min button{flex:1;max-width:90px;padding:14px 0;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;font-weight:800;font-size:16px}
 .cdsheet{background:var(--card);border:1px solid #5aa9ff;border-radius:24px;padding:22px 18px;text-align:center}
+.gdsheet{border-color:#8fbf8a}.gdsheet .cd-k{color:#8fbf8a}.gdsheet .cd-btn{background:#8fbf8a}
+.gd-l{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px;text-align:left}.gd-i{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;text-align:left;width:100%}
+.gd-i .bx{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center;font-size:15px;font-weight:900;color:#0b0e14}.gd-i.on .bx{background:#8fbf8a;border-color:#8fbf8a}
+.gd-i b{display:block;font-size:14.5px}.gd-i span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.gd-ok{color:#8fbf8a;font-size:13.5px;line-height:1.7;margin:12px 0;text-align:left}
+.gd-q{text-align:left;margin-top:14px}.gd-q label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}.gd-q textarea{width:100%;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;font-size:14px;line-height:1.6;padding:10px 12px;resize:vertical}
+.gd-tabs{display:flex;gap:6px;margin:12px 0 2px}.gd-tabs button{flex:1;padding:9px 0;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800}.gd-tabs button.on{border-color:#8fbf8a;color:#8fbf8a;background:rgba(143,191,138,.1)}
+.gd-past{text-align:left;margin-top:14px;font-size:12.5px;color:var(--mute)}.gd-past div{border-top:1px solid var(--line);padding:8px 0;line-height:1.6}.gd-past b{color:var(--text)}
 .cd-k{font-family:Outfit;font-size:12px;letter-spacing:.2em;color:#5aa9ff}.cd-h{font-size:22px;font-weight:900;margin:8px 0 4px}.cd-s{font-size:13px;color:var(--mute);line-height:1.7}
 .cd-ring{width:170px;height:170px;margin:22px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(90,169,255,.35),rgba(90,169,255,.05) 70%);border:2px solid #5aa9ff;animation:cdB 10s ease-in-out infinite}
 @keyframes cdB{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
@@ -649,7 +656,7 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
 </div></div>
 
 <button class="fab" id="fabCheck" aria-label="エントリー前チェック"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button>
-<div class="dial" id="dial"><div class="dimbg" id="dialBg"></div><div class="dis"><a class="di" id="fabBook" href="https://20qolufiofleity14-lab.github.io/trade-mind-book/"><em>教本</em><i style="--c:#d6a54a">📖</i></a><button class="di" id="fabMed"><em>瞑想</em><i style="--c:#b48cf2">🧘</i></button><button class="di" id="fabCool"><em>クールダウン</em><i style="--c:#5aa9ff">🧊</i></button></div><button class="dmain" id="dialBtn" aria-label="メニュー">＋</button></div>
+<div class="dial" id="dial"><div class="dimbg" id="dialBg"></div><div class="dis"><a class="di" id="fabBook" href="https://20qolufiofleity14-lab.github.io/trade-mind-book/"><em>教本</em><i style="--c:#d6a54a">📖</i></a><button class="di" id="fabGround"><em>整える</em><i style="--c:#8fbf8a">🌿</i></button><button class="di" id="fabMed"><em>瞑想</em><i style="--c:#b48cf2">🧘</i></button><button class="di" id="fabCool"><em>クールダウン</em><i style="--c:#5aa9ff">🧊</i></button></div><button class="dmain" id="dialBtn" aria-label="メニュー">＋</button></div>
 <div class="modal ckmodal" id="newsModal"><div class="paper" id="paper"></div></div>
 <div class="modal ckmodal" id="cdModal"><div class="cksheet cdsheet" id="cdSheet"></div></div>
 <div class="modal ckmodal" id="ckModal"><div class="cksheet" id="ckSheet"></div></div>
@@ -1503,6 +1510,7 @@ const dialClose=()=>$('#dial').classList.remove('open');
 $('#dialBtn').onclick=()=>$('#dial').classList.toggle('open');$('#dialBg').onclick=dialClose;
 $('#fabCool').onclick=()=>{dialClose();$('#cdSheet').classList.remove('mdsheet');openCool('urge')};
 $('#fabMed').onclick=()=>{dialClose();openMed()};
+$('#fabGround').onclick=()=>{dialClose();openGround()};
 $('#ckModal').addEventListener('click',()=>$('#ckModal').classList.remove('on'));
 // GitHub側が更新されていたら自動で読み込み直す（Claudeの毎日の更新がすぐ出るように）
 async function checkUpdate(){
@@ -1595,7 +1603,7 @@ function renderStatus(){renderHd();renderDrill();renderSort();
 }
 let cdTimer=null;
 function openCool(kind){
-  const loss=kind==='loss',sh=$('#cdSheet');let left=90;clearInterval(cdTimer);
+  const loss=kind==='loss',sh=$('#cdSheet');sh.classList.remove('gdsheet');let left=90;clearInterval(cdTimer);
   const step3=(feel)=>{if(feel){const m=LS.get('feels',{});(m[todayStr()]=m[todayStr()]||[]).push({k:kind,f:feel,t:new Date().toTimeString().slice(0,5)});LS.set('feels',m)}
     sh.innerHTML=`<div class="cd-k">COOL DOWN</div><div class="cd-h">${loss?'ここで止まれた。':'波は引いた？'}</div>
       <div class="cd-fact">${loss?'・上限内のロットなら、今日の負けは最大でも口座の <b>0.5%</b>。予定どおりの経費。<br>・11/13は、最初の負け（−2,634円）から39分で14本、−52,194円になった。<b>今日はここで終わりにできた。</b><br>・ロットを2倍にしても、次に勝つ確率は同じ。2倍になるのは、失う金額だけ。<br>・止まれた日は「守れた日」。日記の子も、今日は褒められる。':'・「上げたら取り戻せる」は、体が覚えた古いクセ。確率は上がらない。失う額だけが増える。<br>・「取り返したい」は、打つ理由にならない。<br>・朝の目線と同じ方向？　今日の新しい1本？　違うなら見送り。<br>・5分だけチャートから離れる。形が本物なら、5分後もそこにある。'}</div>
@@ -1610,9 +1618,38 @@ function openCool(kind){
   cdTimer=setInterval(()=>{left--;const t=$('#cdT'),p=$('#cdPh');if(!t){clearInterval(cdTimer);return}t.textContent=left;p.textContent=((90-left)%10)<4?'吸う':'吐く';if(left<=0)step2()},1000);
   $('#cdModal').classList.add('on');
 }
+function openGround(tab){
+  const sh=$('#cdSheet');clearInterval(mdTimer);clearInterval(cdTimer);sh.classList.remove('mdsheet');sh.classList.add('gdsheet');
+  const close=()=>{$('#cdModal').classList.remove('on');sh.classList.remove('gdsheet')};
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const tabs=t=>`<div class="gd-tabs"><button data-t="g" class="${t==='g'?'on':''}">① 今ここに戻る</button><button data-t="w" class="${t==='w'?'on':''}">② 思考を分けて書く</button></div>`;
+  const bindTabs=()=>$$('#cdSheet .gd-tabs button').forEach(b=>b.onclick=()=>b.dataset.t==='g'?ground():write());
+  const ground=()=>{
+    const S=[['見えるものを5つ','チャート以外で。窓、時計、自分の手…'],['触れるものを4つ','椅子の感触、服の生地、机の冷たさ…'],['聞こえるものを3つ','遠くの音、空調の音、自分の呼吸…'],['匂いを2つ','コーヒー、部屋の空気…'],['味を1つ','口の中の味。なければ飲み物の味を']];
+    sh.innerHTML=`<div class="cd-k">GROUNDING</div><div class="cd-h">今ここに戻る</div><div class="cd-s">頭の中で「取り返したい」が回っているときは、感覚を1つずつ数える。見つけたらタップ。</div>${tabs('g')}
+      <div class="gd-l">${S.map((x,i)=>`<button class="gd-i" data-i="${i}"><span class="bx"></span><span><b>${x[0]}</b><span>${x[1]}</span></span></button>`).join('')}</div><div id="gdOk"></div>
+      <button class="cd-skip" id="gdNo">閉じる</button>`;
+    bindTabs();$('#gdNo').onclick=close;
+    $$('#cdSheet .gd-i').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.querySelector('.bx').textContent=b.classList.contains('on')?'✓':'';
+      if($$('#cdSheet .gd-i.on').length===S.length){$('#gdOk').innerHTML=`<div class="gd-ok">全部数えられた。今は、この部屋のこの瞬間にいる。チャートの中ではない。それで十分。</div><button class="cd-btn" id="gdNext">落ち着いたら：思考を分けて書く</button>`;$('#gdNext').onclick=write}
+      else $('#gdOk').innerHTML=''})};
+  const write=()=>{
+    const notes=LS.get('thoughts',[]);
+    sh.innerHTML=`<div class="cd-k">SEPARATE</div><div class="cd-h">思考を分けて書く</div><div class="cd-s">負けた後、頭の中では「事実」と「自分を責める解釈」が混ざって聞こえる。分けて書くだけで、少し距離が取れる。</div>${tabs('w')}
+      <div class="gd-q"><label>1. 事実（起きたことだけ）</label><textarea id="gdF" placeholder="例：ドル円で −1.2%。ルールどおり損切りした"></textarea></div>
+      <div class="gd-q"><label>2. 頭に浮かんだ考え（そのまま書いていい）</label><textarea id="gdT" placeholder="例：また下手なトレードをした。今日中に取り返さないと"></textarea></div>
+      <div class="gd-q"><label>3. もう少し優しい見方（友だちに言うなら？）</label><textarea id="gdK" placeholder="例：ルールどおり切れている。1回の負けは経費。取り返しに行かなければ問題ない"></textarea></div>
+      <button class="cd-btn" id="gdSave" style="margin-top:16px">ノートに残す</button>
+      ${notes.length?`<div class="gd-past"><b>これまでのノート（${notes.length}件）</b>${notes.slice(0,3).map(n=>`<div><b>${esc(n.d)}</b>　${esc(n.f)}<br>→ ${esc(n.k)}</div>`).join('')}</div>`:''}
+      <button class="cd-skip" id="gdNo">閉じる</button>`;
+    bindTabs();$('#gdNo').onclick=close;
+    $('#gdSave').onclick=()=>{const f=$('#gdF').value.trim(),t=$('#gdT').value.trim(),k=$('#gdK').value.trim();if(!f&&!t&&!k){toast('1つでも書いてから残そう');return}
+      notes.unshift({d:todayStr()+' '+new Date().toTimeString().slice(0,5),f,t,k});LS.set('thoughts',notes.slice(0,200));toast('ノートに残した');close();renderAll()}};
+  tab==='w'?write():ground();$('#cdModal').classList.add('on');
+}
 let mdTimer=null;
 function openMed(){
-  const sh=$('#cdSheet');clearInterval(mdTimer);clearInterval(cdTimer);sh.classList.add('mdsheet');
+  const sh=$('#cdSheet');clearInterval(mdTimer);clearInterval(cdTimer);sh.classList.remove('gdsheet');sh.classList.add('mdsheet');
   const done=()=>{clearInterval(mdTimer);drillMark('med');sh.innerHTML=`<div class="cd-k">MEDITATION</div><div class="cd-h">おつかれさま。</div><div class="cd-s">今日の瞑想を記録した。<br>人生ルートが、ほんの少しだけ上向く。</div><button class="cd-btn" id="mdClose" style="margin-top:18px">閉じる</button>`;$('#mdClose').onclick=()=>{$('#cdModal').classList.remove('on');sh.classList.remove('mdsheet');renderAll()}};
   const run=min=>{let left=min*60;const tips=['呼吸を数える。吸って1、吐いて2…10まで行ったら1に戻る','考えが浮かんだら「考え」とラベルを貼って、呼吸に戻る','戻れたら、それが1回の練習。何回それても大丈夫','お腹がふくらむ・へこむ。それだけを見る'];
     sh.innerHTML=`<div class="cd-k">MEDITATION</div><div class="cd-h">呼吸を数える</div><div class="cd-s" id="mdTip">${tips[0]}</div><div class="cd-ring"><b id="cdPh">吸う</b></div><div class="cd-t" id="mdT"></div><button class="cd-skip" id="mdEnd">ここで終える</button>`;
