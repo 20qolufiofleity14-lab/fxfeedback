@@ -70,6 +70,7 @@ header small{color:var(--mute);font-size:12px;display:block}
 .sg-great{background:#36d399;box-shadow:0 0 6px #36d399}.sg-normal{background:#5aa9ff;box-shadow:0 0 6px #5aa9ff}.sg-stress{background:#f5c542;box-shadow:0 0 6px #f5c542}.sg-recover{background:#ff9a3d;box-shadow:0 0 6px #ff9a3d}.sg-tilt{background:#ff5d6c;box-shadow:0 0 6px #ff5d6c}
 i.lg{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 2px 0 4px;vertical-align:middle}
 .cal .d .tg{position:absolute;top:4px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.cal .d .stu{position:absolute;left:3px;top:17px;font-family:Outfit;font-size:9px;font-weight:800;color:#b28dff}
 .calnav{display:flex;gap:8px;align-items:center}
 .calnav button{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:8px;width:30px;height:28px}
 .monthsum{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:10px}
@@ -519,7 +520,8 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
     <div class="ttl"><span>カレンダー</span><span class="calnav"><button id="cPrev">‹</button><span class="num" id="cLbl" style="font-size:13px"></span><button id="cNext">›</button></span></div>
     <div class="cal" id="cal"></div>
     <div class="monthsum"><span>月間収支 <b class="num" id="mPnl">¥0</b></span><span>勝率 <b class="num" id="mWin">0%</b></span><span>取引 <b class="num" id="mN">0</b></span></div>
-    <div class="small" style="margin-top:8px">日付をタップ → その日の記録・追加<br>信号＝その日の判定　<i class="lg sg-great"></i>好調 <i class="lg sg-normal"></i>通常 <i class="lg sg-stress"></i>ストレス <i class="lg sg-recover"></i>復帰日 <i class="lg sg-tilt"></i>休み　<b style="color:var(--loss)">!</b>＝注意ポイントあり</div>
+    <div class="small" id="mStudy" style="margin-top:6px;color:#b28dff"></div>
+    <div class="small" style="margin-top:8px">日付をタップ → その日の記録・追加<br>信号＝その日の判定　<i class="lg sg-great"></i>好調 <i class="lg sg-normal"></i>通常 <i class="lg sg-stress"></i>ストレス <i class="lg sg-recover"></i>復帰日 <i class="lg sg-tilt"></i>休み　<b style="color:var(--loss)">!</b>＝注意ポイントあり　📘数字＝その日に解説したトレードの枚数</div>
   </div>
   <div class="card">
     <div class="ttl"><span>トレード一覧 <em id="logCnt"></em></span><button class="chip" id="addTradeBtn">＋ 記録</button></div>
@@ -708,6 +710,8 @@ const CLAUDE_DATA={
     {id:'c-20261208-4',acct:'Fintokei速攻2',pair:'XAUUSD',lot:0.1,pips:'',state:'tilt',date:'2026-12-08',time:'',dir:'L',exit:'16:36',pnl:35351,good:'3773.14→3795.15（+$22.0）',bad:'3本目と同時保有'}
   ],
   dayNotes:{'2026-12-08':{tags:[],memo:'昼のゴールドで4本全勝、+119,183円（手数料込み）。本人いわく「目線はあってそう」。M1チャートでは、下げの途中で売り2本（2本目は少し下で追加）→14:39に決済→3760付近まで下げたあと、戻りの途中で買い2本→16:36に上ヒゲの近くで決済。'},'2026-12-07':{tags:[],memo:'昼のゴールドで0.3lot×5本、−86,870円（手数料込み）。本人いわく「ロット守れていない」「もう嫌」。インジケーターがちゃんとしていれば止まれたはず、とも。'},'2026-11-11':{tags:['当直中'],memo:'当直の日にトレード。本人いわく「当直中のトレードは良くなかった」。'},'2026-11-12':{tags:['当直明け','睡眠不足','眠気'],memo:'夜勤明けで休むと決めたが、夜うとうとしながらゴールドを打ってしまった。本人いわく「これが自分が終わる理由」。'},'2026-11-19':{tags:['仕事疲れ'],memo:''},'2026-11-20':{tags:['仕事疲れ'],memo:''},'2026-11-21':{tags:['仕事疲れ'],memo:''},'2026-11-22':{tags:['仕事疲れ'],memo:''},'2026-11-23':{tags:['仕事疲れ'],memo:''},'2026-11-24':{tags:['仕事疲れ'],memo:''},'2026-11-25':{tags:['仕事疲れ'],memo:''},'2026-11-26':{tags:['仕事疲れ'],memo:''},'2026-11-27':{tags:['仕事疲れ'],memo:''},'2026-11-28':{tags:['仕事疲れ'],memo:''},'2026-11-29':{tags:['仕事疲れ'],memo:'11/19〜今日まで、仕事で時間が取れずトレードなし。毎朝の分析と週末の振り返りが途切れてモヤモヤはあるが、焦りはない。「飛ぶ時はすぐ飛ぶ」と本人。'}},
+  // 指導記録：Mdさんがトレードの解説（指導講座）をした日。n＝その日に解説した枚数（勝ち負けとは別）
+  study:{'2026-12-08':{n:4,memo:'負け A〜D（4H完了→半値売り）を週足と合わせて解説。圧力回収の定義、週の目標を割った後の売り、レンジブレイク直後に飛びつかない'},'2026-12-09':{n:9,memo:'勝ち E〜H・I〜L を確認、K の基本の入り（半値以上戻し＋最後の塊の実体抜け、FVGの尊重）、負け No.13 の4H再調整とレンジ'}},
   noEntry:{'2026-11-16':1,'2026-11-17':1,'2026-11-18':1,'2026-11-19':1,'2026-11-20':1,'2026-11-21':1,'2026-11-22':1,'2026-11-23':1,'2026-11-24':1,'2026-11-25':1,'2026-11-26':1,'2026-11-27':1,'2026-11-28':1,'2026-11-29':1},
   // Claudeの判定の履歴（その日から有効）。トレードの状態が未入力なら、その日の判定を引き継ぐ
   // ルールを守れた日=1／守れなかった日=0／打たずに休んだ日='rest'（Claudeが日次レビューで付ける）。人生ルートの分岐に使う
@@ -987,14 +991,16 @@ function renderCal(){
   const first=new Date(Y,M,1).getDay(),days=new Date(Y,M+1,0).getDate();
   let h=['日','月','火','水','木','金','土'].map(x=>`<div class="h">${x}</div>`).join('');
   for(let i=0;i<first;i++)h+='<div></div>';
-  const list=vis(),NE=noEntry();
+  const list=vis(),NE=noEntry(),SD=CLAUDE_DATA.study||{};
   for(let d=1;d<=days;d++){
     const k=`${Y}-${pad(M+1)}-${pad(d)}`,dt=list.filter(t=>t.date===k),p=dt.reduce((s,t)=>s+t.pnl,0),bad=dt.some(t=>detect(t).length),hasTag=tagsOf(k).length||memoOf(k);
-    h+=`<button class="d ${dt.length?(p>0?'w':p<0?'l':''):''} ${k===todayStr()?'today':''}" data-d="${k}"><span class="dn">${d}</span>${(()=>{const st=k===todayStr()?cfg.state:dayState(k);return st?`<i class="sig sg-${st}"></i>`:''})()}${bad?'<b class="bang">!</b>':''}${dt.length?`<span class="dp ${p>0?'pos':'neg'}">${short(p)}</span>`:(NE[k]?'<span class="dp" style="color:var(--blue)">見送</span>':'')}</button>`;
+    h+=`<button class="d ${dt.length?(p>0?'w':p<0?'l':''):''} ${k===todayStr()?'today':''}" data-d="${k}"><span class="dn">${d}</span>${(()=>{const st=k===todayStr()?cfg.state:dayState(k);return st?`<i class="sig sg-${st}"></i>`:''})()}${bad?'<b class="bang">!</b>':''}${SD[k]?`<span class="stu">📘${SD[k].n}</span>`:''}${dt.length?`<span class="dp ${p>0?'pos':'neg'}">${short(p)}</span>`:(NE[k]?'<span class="dp" style="color:var(--blue)">見送</span>':'')}</button>`;
   }
   $('#cal').innerHTML=h;$$('#cal .d').forEach(b=>b.onclick=()=>openDay(b.dataset.d));
   const ml=list.filter(t=>t.date.startsWith(`${Y}-${pad(M+1)}`)),ms=stats(ml);
   $('#mPnl').textContent=yen(ms.pnl);$('#mPnl').className='num '+(ms.pnl>0?'pos':ms.pnl<0?'neg':'');$('#mWin').textContent=Math.round(ms.win*100)+'%';$('#mN').textContent=ms.n;
+  const sm=Object.entries(CLAUDE_DATA.study||{}).filter(([d])=>d.startsWith(`${Y}-${pad(M+1)}`)),st=Object.entries(CLAUDE_DATA.study||{}).reduce((a,[,v])=>a+(v.n||0),0);
+  $('#mStudy').innerHTML=`📘 指導記録　今月 <b class="num">${sm.length}日・${sm.reduce((a,[,v])=>a+(v.n||0),0)}枚</b>　通算 <b class="num">${st}枚</b>`;
 }
 
 /* ---------- DAY SHEET ---------- */
@@ -1004,7 +1010,7 @@ function renderDay(){
   const d=curDay,dt=new Date(d+'T00:00'),list=vis().filter(t=>t.date===d),s=stats(list);
   $('#dayTtl').textContent=`${dt.getMonth()+1}月${dt.getDate()}日（${'日月火水木金土'[dt.getDay()]}）`;
   $('#dayPnl').textContent=yen(s.pnl);$('#dayPnl').className='big num '+(s.pnl>0?'pos':s.pnl<0?'neg':'');
-  $('#daySub').textContent=list.length?`${s.n}回 ${s.wn}勝${s.ln}敗`:'トレードなし';
+  $('#daySub').textContent=(list.length?`${s.n}回 ${s.wn}勝${s.ln}敗`:'トレードなし')+((CLAUDE_DATA.study||{})[d]?`　📘 指導 ${CLAUDE_DATA.study[d].n}枚：${CLAUDE_DATA.study[d].memo||''}`:'');
   tagChips($('#dayTags'),d,()=>{renderDay();renderAll()});
   $('#dayMemo').value=memoOf(d);
   $('#dayTrades').innerHTML=list.length?list.map(trRow).join(''):'<div class="empty">この日のトレードはまだありません</div>';
