@@ -387,6 +387,9 @@ body.t-c .coachbig{background:linear-gradient(160deg,rgba(255,159,46,.16),var(--
 .gd-i b{display:block;font-size:14.5px}.gd-i span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.gd-ok{color:#8fbf8a;font-size:13.5px;line-height:1.7;margin:12px 0;text-align:left}
 .gd-q{text-align:left;margin-top:14px}.gd-q label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}.gd-q textarea{width:100%;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;font-size:14px;line-height:1.6;padding:10px 12px;resize:vertical}
 .gd-tabs{display:flex;gap:6px;margin:12px 0 2px}.gd-tabs button{flex:1;padding:9px 0;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800}.gd-tabs button.on{border-color:#8fbf8a;color:#8fbf8a;background:rgba(143,191,138,.1)}
+.ci-w{text-align:left;margin-top:14px}.ci-w label{display:block;font-size:13.5px;font-weight:800;margin-bottom:8px}.ci-w input{width:100%;accent-color:#8fbf8a}.ci-sc{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.ci-ch{display:flex;flex-wrap:wrap;gap:6px}.ci-ch button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px}.ci-ch button.on{border-color:#8fbf8a;color:#8fbf8a;background:rgba(143,191,138,.12)}
+.gd-past .ci-bars{border:0;padding:0}.ci-bars{display:flex;align-items:flex-end;gap:4px;height:60px;margin:8px 0}.ci-bars i{flex:1;background:#8fbf8a;opacity:.75;border-radius:4px 4px 0 0;min-height:4px}
 .gd-past{text-align:left;margin-top:14px;font-size:12.5px;color:var(--mute)}.gd-past div{border-top:1px solid var(--line);padding:8px 0;line-height:1.6}.gd-past b{color:var(--text)}
 .cd-k{font-family:Outfit;font-size:12px;letter-spacing:.2em;color:#5aa9ff}.cd-h{font-size:22px;font-weight:900;margin:8px 0 4px}.cd-s{font-size:13px;color:var(--mute);line-height:1.7}
 .cd-ring{width:170px;height:170px;margin:22px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(90,169,255,.35),rgba(90,169,255,.05) 70%);border:2px solid #5aa9ff;animation:cdB 10s ease-in-out infinite}
@@ -1663,8 +1666,8 @@ function openGround(tab){
   const sh=$('#cdSheet');clearInterval(mdTimer);clearInterval(cdTimer);sh.classList.remove('mdsheet');sh.classList.add('gdsheet');
   const close=()=>{$('#cdModal').classList.remove('on');sh.classList.remove('gdsheet')};
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const tabs=t=>`<div class="gd-tabs"><button data-t="g" class="${t==='g'?'on':''}">① 今ここに戻る</button><button data-t="w" class="${t==='w'?'on':''}">② 思考を分けて書く</button></div>`;
-  const bindTabs=()=>$$('#cdSheet .gd-tabs button').forEach(b=>b.onclick=()=>b.dataset.t==='g'?ground():write());
+  const tabs=t=>`<div class="gd-tabs"><button data-t="g" class="${t==='g'?'on':''}">① 今ここ</button><button data-t="w" class="${t==='w'?'on':''}">② 分けて書く</button><button data-t="c" class="${t==='c'?'on':''}">③ チェックイン</button></div>`;
+  const bindTabs=()=>$$('#cdSheet .gd-tabs button').forEach(b=>b.onclick=()=>b.dataset.t==='g'?ground():b.dataset.t==='c'?checkin():write());
   const ground=()=>{
     const S=[['見えるものを5つ','チャート以外で。窓、時計、自分の手…'],['触れるものを4つ','椅子の感触、服の生地、机の冷たさ…'],['聞こえるものを3つ','遠くの音、空調の音、自分の呼吸…'],['匂いを2つ','コーヒー、部屋の空気…'],['味を1つ','口の中の味。なければ飲み物の味を']];
     sh.innerHTML=`<div class="cd-k">GROUNDING</div><div class="cd-h">今ここに戻る</div><div class="cd-s">頭の中で「取り返したい」が回っているときは、感覚を1つずつ数える。見つけたらタップ。</div>${tabs('g')}
@@ -1672,7 +1675,7 @@ function openGround(tab){
       <button class="cd-skip" id="gdNo">閉じる</button>`;
     bindTabs();$('#gdNo').onclick=close;
     $$('#cdSheet .gd-i').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.querySelector('.bx').textContent=b.classList.contains('on')?'✓':'';
-      if($$('#cdSheet .gd-i.on').length===S.length){$('#gdOk').innerHTML=`<div class="gd-ok">全部数えられた。今は、この部屋のこの瞬間にいる。チャートの中ではない。それで十分。</div><button class="cd-btn" id="gdNext">落ち着いたら：思考を分けて書く</button>`;$('#gdNext').onclick=write}
+      if($$('#cdSheet .gd-i.on').length===S.length){const gl=LS.get('ground',[]);gl.unshift({d:todayStr(),t:new Date().toTimeString().slice(0,5)});LS.set('ground',gl.slice(0,300));$('#gdOk').innerHTML=`<div class="gd-ok">全部数えられた。今は、この部屋のこの瞬間にいる。チャートの中ではない。それで十分。</div><div class="small" style="text-align:left;margin-bottom:8px">記録に残しました（これまで ${LS.get('ground',[]).length}回）</div><button class="cd-btn" id="gdNext">落ち着いたら：思考を分けて書く</button><button class="cd-skip" id="gdCi">今の気持ちをチェックイン</button>`;$('#gdNext').onclick=write;$('#gdCi').onclick=checkin}
       else $('#gdOk').innerHTML=''})};
   const write=()=>{
     const notes=LS.get('thoughts',[]);
@@ -1686,7 +1689,23 @@ function openGround(tab){
     bindTabs();$('#gdNo').onclick=close;
     $('#gdSave').onclick=()=>{const f=$('#gdF').value.trim(),t=$('#gdT').value.trim(),k=$('#gdK').value.trim();if(!f&&!t&&!k){toast('1つでも書いてから残そう');return}
       notes.unshift({d:todayStr()+' '+new Date().toTimeString().slice(0,5),f,t,k});LS.set('thoughts',notes.slice(0,200));toast('ノートに残した');close();renderAll()}};
-  tab==='w'?write():ground();$('#cdModal').classList.add('on');
+  const checkin=()=>{
+    const CI=LS.get('checkin',[]),F=['罪悪感','申し訳なさ','焦り','不安','落ち込み','情けなさ','疲れ','イライラ','ほっとした','少し安心','言葉にできない'];
+    const lb=v=>v<=2?'ゆるやか':v<=4?'少し重い':v<=6?'重い':v<=8?'かなり重い':'とても重い';
+    const wd=d=>'日月火水木金土'[new Date(d+'T00:00').getDay()];
+    const rec=CI.slice(0,7).reverse();
+    sh.innerHTML=`<div class="cd-k">CHECK-IN</div><div class="cd-h">今の気持ちをチェックイン</div>${tabs('c')}
+      <div class="ci-w"><label>今の心の重さ：<b id="ciV">5（重い）</b></label><input type="range" id="ciR" min="1" max="10" value="5"><div class="ci-sc"><span>1 ゆるやか</span><span>10 とても重い</span></div></div>
+      <div class="gd-q"><label>近い気持ちがあれば選んでください（複数可）</label><div class="ci-ch">${F.map(f=>`<button data-f="${f}">${f}</button>`).join('')}</div></div>
+      <div class="gd-q"><label>ひとこと（書かなくても大丈夫です）</label><textarea id="ciN" placeholder="例：深呼吸したら少し落ち着いた"></textarea></div>
+      <button class="cd-btn" id="ciSave" style="margin-top:14px">記録する</button>
+      ${CI.length?`<div class="gd-past"><b>最近の記録</b><div class="ci-bars">${rec.map(x=>`<i style="height:${x.v*10}%" title="${x.v}"></i>`).join('')}</div>${CI.slice(0,5).map(x=>`<div>${esc(x.d.slice(5).replace('-','/'))}(${wd(x.d)}) ${esc(x.t)}　<b>重さ${x.v}（${lb(x.v)}）</b>　${esc((x.f||[]).join('、'))}${x.n?`<br>「${esc(x.n)}」`:''}</div>`).join('')}</div>`:''}
+      <button class="cd-skip" id="gdNo">閉じる</button>`;
+    bindTabs();$('#gdNo').onclick=close;
+    const r=$('#ciR');r.oninput=()=>$('#ciV').textContent=r.value+'（'+lb(+r.value)+'）';
+    $$('#cdSheet .ci-ch button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+    $('#ciSave').onclick=()=>{CI.unshift({d:todayStr(),t:new Date().toTimeString().slice(0,5),v:+r.value,f:$$('#cdSheet .ci-ch button.on').map(b=>b.dataset.f),n:$('#ciN').value.trim()});LS.set('checkin',CI.slice(0,500));toast('チェックインを記録した');checkin()}};
+  tab==='w'?write():tab==='c'?checkin():ground();$('#cdModal').classList.add('on');
 }
 let mdTimer=null;
 function openMed(){
